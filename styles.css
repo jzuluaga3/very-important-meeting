@@ -1,0 +1,468 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.meeting-header {
+    background: white;
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.event-icon {
+    font-size: 60px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    width: 80px;
+    height: 80px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.event-info h1 {
+    font-size: 36px;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+}
+
+.event-date {
+    font-size: 18px;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.event-subtitle {
+    font-size: 16px;
+    color: #667eea;
+    font-weight: 500;
+}
+
+.meeting-details {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+section {
+    background: white;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+section h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #1a1a1a;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.participants-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.participant-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.participant-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.participant-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.participant-avatar.small {
+    width: 40px;
+    height: 40px;
+    font-size: 14px;
+}
+
+.participant-info {
+    flex: 1;
+}
+
+.participant-info h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+    color: #1a1a1a;
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    margin-right: 6px;
+}
+
+.badge.organizer {
+    background: #e3f2fd;
+    color: #1976d2;
+}
+
+.badge.location {
+    background: #f3e5f5;
+    color: #7b1fa2;
+}
+
+.status {
+    display: block;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.status.confirmed {
+    color: #2e7d32;
+    font-weight: 500;
+}
+
+.status.awaiting {
+    color: #f57c00;
+    font-weight: 500;
+}
+
+.agenda-section {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.agenda-item {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    background: white;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    transition: transform 0.2s;
+}
+
+.agenda-item:hover {
+    transform: translateX(5px);
+}
+
+.agenda-item:last-child {
+    margin-bottom: 0;
+}
+
+.agenda-time {
+    font-weight: bold;
+    color: #667eea;
+    font-size: 16px;
+    min-width: 80px;
+}
+
+.agenda-content h3 {
+    font-size: 18px;
+    margin-bottom: 6px;
+    color: #1a1a1a;
+}
+
+.agenda-content p {
+    color: #666;
+    font-size: 14px;
+}
+
+.section-description {
+    color: #666;
+    margin-bottom: 25px;
+    font-size: 15px;
+}
+
+.smoothie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.smoothie-card {
+    background: white;
+    border-radius: 16px;
+    padding: 25px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 2px solid transparent;
+    cursor: pointer;
+}
+
+.smoothie-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    border-color: #667eea;
+}
+
+.smoothie-card.selected {
+    border-color: #667eea;
+    background: linear-gradient(135deg, #f8f9ff 0%, #f0f4ff 100%);
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+}
+
+.smoothie-image {
+    font-size: 80px;
+    margin-bottom: 15px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.smoothie-image.tropical {
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+}
+
+.smoothie-image.berry {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+}
+
+.smoothie-image.green {
+    background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+}
+
+.smoothie-image.chocolate {
+    background: linear-gradient(135deg, #8b6f47 0%, #d4a574 100%);
+}
+
+.smoothie-image.peach {
+    background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 100%);
+}
+
+.smoothie-image.acai {
+    background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%);
+}
+
+.smoothie-card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: #1a1a1a;
+}
+
+.smoothie-description {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.smoothie-details {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.tag {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 500;
+    background: #e3f2fd;
+    color: #1976d2;
+}
+
+.selections-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.participant-selection {
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    transition: all 0.3s;
+}
+
+.participant-selection.has-selection {
+    border-color: #667eea;
+    background: linear-gradient(135deg, #f8f9ff 0%, #f0f4ff 100%);
+}
+
+.selection-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.selection-header h3 {
+    font-size: 18px;
+    color: #1a1a1a;
+}
+
+.status-badge {
+    margin-left: auto;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.status-badge.awaiting {
+    background: #fff3e0;
+    color: #f57c00;
+}
+
+.smoothie-select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 16px;
+    background: white;
+    cursor: pointer;
+    transition: border-color 0.3s;
+}
+
+.smoothie-select:hover {
+    border-color: #667eea;
+}
+
+.smoothie-select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.selected-smoothie {
+    margin-top: 15px;
+    padding: 15px;
+    background: white;
+    border-radius: 8px;
+    display: none;
+}
+
+.selected-smoothie.show {
+    display: block;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.selected-smoothie-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.selected-smoothie-icon {
+    font-size: 40px;
+}
+
+.selected-smoothie-info h4 {
+    font-size: 18px;
+    margin-bottom: 4px;
+    color: #1a1a1a;
+}
+
+.selected-smoothie-info p {
+    font-size: 14px;
+    color: #666;
+}
+
+.notification-section {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px 30px;
+    background: #f8f9fa;
+}
+
+.notification-info,
+.creator-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #666;
+    font-size: 14px;
+}
+
+.icon {
+    font-size: 18px;
+}
+
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .event-info h1 {
+        font-size: 28px;
+    }
+
+    .participants-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .smoothie-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .agenda-item {
+        flex-direction: column;
+    }
+
+    .notification-section {
+        flex-direction: column;
+    }
+}
+
